@@ -1,0 +1,16 @@
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl load-module module-loopback latency_msec=1
+536870913
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl load-module module-loopback latency_msec=1
+536870914
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl unload-module module-loopback latency_msec=1
+You have to specify a module index or name
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl unload-module module-loopback 536870913
+You have to specify a module index or name
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl unload-module module-loopback 536870913
+You have to specify a module index or name
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl unload-module module-loopback 0
+You have to specify a module index or name
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ pactl unload-module module-loopback loopback-3678-12
+You have to specify a module index or name
+mateusz@mateusz-ThinkCentre-M720q:/media/veracrypt3/mercedes$ 
+
