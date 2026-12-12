@@ -1,0 +1,30 @@
+On Debian, the Wyse 3040 reboot hang happens because the dw_dmac (DesignWare DMA) driver fails to unload during the systemd shutdown sequence, locking the kernel.
+
+Step 1: Blacklist the Faulty Driver
+Blacklisting forces Debian to ignore the driver entirely, which does not impact normal thin client performance.
+
+Open the blacklist configuration file:sudo nano /etc/modprobe.d/wyse-fix.conf
+Paste these three lines into the file:
+blacklist dw_dmac
+blacklist dw_dmac_core
+options dw_dmac_core max_blocks=0
+
+OR
+
+blacklist dw_dmac_core
+install dw_dmac /bin/true
+install dw_dmac_core /bin/true
+
+
+Step 2: Regenerate the Initramfs
+Debian loads specific storage and kernel modules before the main system starts. You must rebuild this boot image to remove the driver.
+sudo update-initramfs -u -k all
+
+Step 3: Modify the GRUB Bootloader (If Hang Persists)
+sudo nano /etc/default/grub
+
+Find the line starting with GRUB_CMDLINE_LINUX_DEFAULT.
+
+Append reboot=pci or reboot=bios inside the quotes. Example:GRUB_CMDLINE_LINUX_DEFAULT="quiet splash reboot=pci"
+
+sudo update-grub
